@@ -178,18 +178,19 @@ PhD students
 <div class="photo-gallery">
 
   <div class="photo-card">
+    <img src="/images/junoh_graduation.jpeg">
+    <div class="photo-caption">
+      Celebrating Junoh’s graduation (May 2026)
+    </div>
+  </div>
+
+  <div class="photo-card">
     <img src="/images/student_pic.jpeg">
     <div class="photo-caption">
       MSU Science Festival (April 2024)
     </div>
   </div>
 
-  <div class="photo-card">
-    <img src="/images/junoh_graduation.jpeg">
-    <div class="photo-caption">
-      Celebrating Junoh’s graduation (May 2026)
-    </div>
-  </div>
 
 </div>
 
