@@ -57,12 +57,11 @@ Preprints
 Publications
 ======
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
 
 <iframe 
+  id="pub-summary-frame"
   src="/barchart/publication-summary.html"
+  title="Publication summary charts"
   width="100%"
   height="360"
   style="border:none; display:block;">
@@ -95,6 +94,25 @@ Publications
 {% endfor %}
 
 <script>
+// Size the summary-chart iframe to its content (the charts stack on narrower screens).
+(function() {
+  const frame = document.getElementById("pub-summary-frame");
+  if (!frame) return;
+  function fit() {
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.body) {
+        frame.style.height = doc.documentElement.scrollHeight + "px";
+      }
+    } catch (e) {}
+  }
+  frame.addEventListener("load", fit);
+  window.addEventListener("resize", function() {
+    frame.style.height = "360px";
+    setTimeout(fit, 50);
+  });
+})();
+
 document.addEventListener("DOMContentLoaded", function() {
   const buttons = document.querySelectorAll(".keyword-btn");
   const papers = document.querySelectorAll(".publication-item");
@@ -110,7 +128,7 @@ document.addEventListener("DOMContentLoaded", function() {
       let count = 0;
 
       papers.forEach(paper => {
-        const keywords = paper.dataset.keywords || "";
+        const keywords = (paper.dataset.keywords || "").split(",").map(k => k.trim());
 
         if (keyword === "all" || keywords.includes(keyword)) {
           paper.style.display = "";
@@ -123,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (keyword === "all") {
         status.textContent = "Showing all publications.";
       } else {
-        status.textContent = "Showing publications tagged with: " + keyword + ".";
+        status.textContent = "Showing " + count + " publication" + (count === 1 ? "" : "s") + " tagged with: " + keyword + ".";
       }
     });
   });

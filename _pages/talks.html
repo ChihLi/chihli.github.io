@@ -9,7 +9,7 @@ author_profile: true
 
 {% for year in talks_by_year reversed %}
   <div style="margin-bottom: 30px;"></div>
-  <h1><span style="color: darkgreen;">{{ year.name }}</span></h1>
+  <h1>{{ year.name }}</h1>
   <hr>
   {% for post in year.items reversed %}
     {% include archive-single-talk.html %}
@@ -18,7 +18,7 @@ author_profile: true
 
 {% if site.talkmap_link == true %}
 
-<p style="text-decoration;">See the map of all the places I've given a talk!</p>
-<iframe src="/talkmap/map.html" height="700" width="850" style="border:none;"></iframe>
+<p>See the map of all the places I've given a talk!</p>
+<iframe src="/talkmap/map.html" title="Map of talk locations" height="600" width="100%" style="border:none; max-width:850px;" loading="lazy"></iframe>
 
 {% endif %}

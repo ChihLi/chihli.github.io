@@ -25,7 +25,7 @@ Work experience
 
 Education
 ======
-- Ph.D in Industrial Engineering, Georgia Institute of Technology, U.S.A. (2014 - 2018)
+- Ph.D. in Industrial Engineering, Georgia Institute of Technology, U.S.A. (2014 - 2018)
 	- Thesis advisors: Profs. [C. F. Jeff Wu](https://www2.isye.gatech.edu/~jeffwu/) and [Benjamin Haaland](https://medicine.utah.edu/faculty/mddetail/u6012617)
 - M.S. in Statistics, National Tsing Hua University, Taiwan (2008 - 2010) 
 	- Thesis advisor: Prof. [Shao-Wei Cheng](http://www.stat.nthu.edu.tw/~swcheng/index.htm)
@@ -35,7 +35,7 @@ Education
 Editorial Services
 ======
 * Associate Editor, [The New England Journal of Statistics in Data Science](https://journal.nestat.org/section_pages/engineering_science) (2024 - present)
-* Associate Editor, [Technometrics](https://www-tandfonline-com.proxy2.cl.msu.edu/journals/utch20/about-this-journal#editorial-board) (2022 - present)
+* Associate Editor, [Technometrics](https://www.tandfonline.com/journals/utch20/about-this-journal#editorial-board) (2022 - present)
 * Associate Editor, [Computational Statistics & Data Analysis](https://www.sciencedirect.com/journal/computational-statistics-and-data-analysis/about/editorial-board) (2021 - 2026)
 
 

@@ -10,7 +10,7 @@ author_profile: true
 My research is rooted in the area of Computer Experiments/Uncertainty Quantification/Digital Twins, but spans a range of applications from COVID-19 analysis to deep learning.
 
 
-<img src='/images/researchroot.png' width="400" height="400" style="float:right">
+<img src='/images/researchroot.png' alt="Overview of research areas" width="400" height="400" style="float:right">
 
 
 Computer model simulations have become increasingly important for studying complex phenomena, such as climate change, response to natural crises, and the spread of pandemic diseases. Despite the popular use of computer simulations, they often encounter three challenges in practice:
@@ -138,6 +138,6 @@ Sung, C.-L., Barber, B. D., & Walker, B. J. (2022). *SIAM/ASA J. Uncertainty Qua
 <div class="notice--warning">{{ calib | markdownify }}</div>
 
 
-<img src='/images/MSUNSF.png' width="240" height="120" style="float:left">
+<img src='/images/MSUNSF.png' alt="Michigan State University and National Science Foundation logos" width="240" height="120" loading="lazy" style="float:left">
 
 <div style="clear: both;"></div>

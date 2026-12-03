@@ -1,7 +1,7 @@
 ---
 collection: publications
 papertitle: Active learning for a recursive non-additive emulator for multi-fidelity computer experiments
-author: 19. <font color="green">Heo, J.</font> and <b>Sung, C.-L.</b> (2025)
+author: 20. <font color="green">Heo, J.</font> and <b>Sung, C.-L.</b> (2025)
 link: 'https://arxiv.org/abs/2309.11772'
 rpackage: 'https://cran.r-project.org/web/packages/RNAmf/index.html'
 journal: <a href="https://doi.org/10.1080/00401706.2024.2376173">Technometrics</a>, 67(1), 58-72.

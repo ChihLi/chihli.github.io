@@ -1,0 +1,457 @@
+/* ==========================================================================
+   Custom theme: Spartan green, serif headings, card-style lists.
+   Everything visual that differs from the stock Academic Pages theme
+   lives in this one file. Remove the `@import "custom";` line in
+   assets/css/main.scss to go back to the original look.
+   ========================================================================== */
+
+$cs-green        : #18453B;   // MSU Spartan green
+$cs-green-dark   : #0f2e27;
+$cs-link         : #1a6b52;   // slightly brighter green for links (AA contrast)
+$cs-tint         : #F4F8F6;
+$cs-border       : #DCE8E2;
+$cs-text         : #2b3236;
+$cs-muted        : #5d666b;
+$cs-serif        : "Source Serif 4", Georgia, "Times New Roman", serif;
+$cs-sans         : "Source Sans 3", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+/* Base typography
+   ========================================================================== */
+
+body {
+  font-family: $cs-sans;
+  color: $cs-text;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.page__title,
+.author__name {
+  font-family: $cs-serif;
+}
+
+a {
+  color: $cs-link;
+
+  &:hover {
+    color: $cs-green;
+  }
+}
+
+/* Links inside page text: soft underline that firms up on hover */
+.page__content,
+.archive {
+  a {
+    color: $cs-link;
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 107, 82, 0.3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+    &:hover {
+      color: $cs-green;
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* card-style blocks keep their own link styling */
+  .student-card a,
+  .software-card a,
+  .repro-title a,
+  .keyword-btn {
+    text-decoration: none;
+  }
+}
+
+/* Section headings ("About me", "News", "Publications", ...)
+   ========================================================================== */
+
+.page__content h1,
+.archive h1:not(.page__title) {
+  position: relative;
+  margin: 1.8em 0 0.8em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid $cs-border;
+  color: $cs-green;
+  font-size: $type-size-3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+
+  &:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 48px;
+    height: 3px;
+    border-radius: 2px;
+    background: $cs-green;
+  }
+}
+
+/* first heading on a page doesn't need the big top gap */
+.page__content > h1:first-of-type,
+.archive > h1:not(.page__title):first-of-type,
+.archive > style + h1 {
+  margin-top: 0.4em;
+}
+
+.page__content h2,
+.archive h2:not(.archive__item-title) {
+  margin-top: 1.6em;
+  border-bottom: none;
+  color: $cs-green;
+  font-size: $type-size-4;
+  font-weight: 600;
+}
+
+.page__content h3,
+.archive h3 {
+  color: $cs-text;
+  font-weight: 600;
+}
+
+/* Talks page puts an <hr> right under each year heading; the heading rule replaces it */
+.archive h1 + hr {
+  display: none;
+}
+
+/* Visible page titles (Talks, Teaching, CV, ...) */
+.page__title {
+  color: $cs-green;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Top navigation
+   ========================================================================== */
+
+.masthead {
+  border-bottom: 1px solid $cs-border;
+  background: #fff;
+}
+
+.greedy-nav {
+  a {
+    color: #4a5358;
+    font-weight: 500;
+
+    &:hover {
+      color: $cs-green;
+    }
+  }
+
+  .visible-links a:before {
+    height: 3px;
+    border-radius: 2px;
+    background: $cs-green;
+  }
+
+  .masthead__menu-item--lg a {
+    color: $cs-green;
+    font-family: $cs-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    &:before {
+      display: none;
+    }
+  }
+
+  .masthead__menu-item.is-active a {
+    color: $cs-green;
+
+    &:before {
+      transform: scaleX(1);
+    }
+  }
+
+  button {
+    background-color: $cs-green;
+    border-radius: 6px;
+  }
+
+  .hidden-links a:hover {
+    background: $cs-tint;
+    color: $cs-green;
+  }
+}
+
+/* Sidebar (photo, name, links)
+   ========================================================================== */
+
+.author__avatar img {
+  padding: 0;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px $cs-border, 0 8px 20px rgba(15, 46, 39, 0.12);
+}
+
+.author__name {
+  color: $cs-green;
+  font-weight: 700;
+}
+
+.author__bio {
+  color: $cs-muted;
+  line-height: 1.45;
+}
+
+.author__urls {
+  li {
+    margin-bottom: 4px;
+    color: $cs-muted;
+  }
+
+  a {
+    color: #3f474c;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $cs-green;
+      text-decoration: none;
+    }
+  }
+
+  i,
+  .fas,
+  .fab,
+  .fa {
+    color: $cs-green;
+  }
+}
+
+.author__urls-wrapper .btn.btn--inverse {
+  // the theme marks these with !important, so ours must too
+  border: 1px solid $cs-green !important;
+  background: #fff;
+  color: $cs-green !important;
+
+  &:hover {
+    background: $cs-green;
+    color: #fff !important;
+  }
+}
+
+/* Home page: News as a timeline
+   ========================================================================== */
+
+#news + ul {
+  margin: 0 0 1.5em;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    margin: 0;
+    padding: 0.55em 0 0.55em 1.2em;
+    border-left: 2px solid $cs-border;
+    font-size: 0.95em;
+    line-height: 1.55;
+    transition: border-color 0.15s ease, background 0.15s ease;
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 1.05em;
+      width: 10px;
+      height: 10px;
+      border: 2px solid $cs-green;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    &:hover {
+      border-left-color: $cs-green;
+      background: linear-gradient(90deg, $cs-tint, rgba(244, 248, 246, 0));
+    }
+  }
+}
+
+/* Publications, preprints and teaching entries as cards
+   ========================================================================== */
+
+.list__item.publication-item {
+  .archive__item {
+    margin-bottom: 1em;
+    padding: 1em 1.25em 0.9em;
+    border: 1px solid $cs-border;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95em;
+    line-height: 1.55;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      border-color: #b9d1c6;
+      box-shadow: 0 6px 18px rgba(15, 46, 39, 0.07);
+    }
+
+    > p:empty,
+    .archive__item-excerpt:empty {
+      display: none;
+    }
+  }
+
+  .archive__item-title {
+    margin: 0 0 0.35em;
+    color: #1f2b27;
+    font-size: 1.12em;
+    font-weight: 600;
+    line-height: 1.35;
+
+    &:empty {
+      display: none;
+    }
+
+    a {
+      color: #1f2b27;
+      text-decoration: none;
+
+      &:hover {
+        color: $cs-green;
+      }
+    }
+  }
+
+  /* abstract toggle */
+  details {
+    margin-bottom: 0.5em;
+    font-size: 0.9em;
+
+    summary {
+      color: $cs-link;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    blockquote {
+      margin: 0.5em 0;
+      border-left-color: $cs-border;
+    }
+  }
+
+  /* link / pdf / code / R-package icons as round buttons */
+  a > i.zoom,
+  a > .fas.zoom,
+  a > .fab.zoom {
+    display: inline-block;
+    width: 2em;
+    height: 2em;
+    margin: 0.45em 0.2em 0 0;
+    border-radius: 50%;
+    background: $cs-tint;
+    color: $cs-green;
+    line-height: 2em;
+    text-align: center;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  a:hover > i.zoom,
+  a:hover > .fas.zoom,
+  a:hover > .fab.zoom {
+    background: $cs-green;
+    color: #fff;
+  }
+}
+
+/* Research page highlight boxes
+   ========================================================================== */
+
+.notice,
+.notice--primary,
+.notice--info,
+.notice--warning,
+.notice--success,
+.notice--danger {
+  margin: 1.5em 0 !important;
+  padding: 1.1em 1.4em;
+  border: 1px solid $cs-border;
+  border-left: 4px solid $cs-green;
+  border-radius: 8px;
+  background: $cs-tint;
+  box-shadow: none;
+  color: $cs-text;
+  font-size: 0.86em !important;  // theme forces a tiny 0.75em here
+
+  p {
+    font-size: 1em;
+  }
+
+  a {
+    color: $cs-link;
+  }
+}
+
+.notice--info    { border-left-color: #2a6f8f; background: #f3f8fb; }
+.notice--warning { border-left-color: #b8892b; background: #fbf8f1; }
+
+/* Images in page text
+   ========================================================================== */
+
+.page__content img,
+.archive img:not(.author__avatar) {
+  border-radius: 6px;
+}
+
+/* Footer
+   ========================================================================== */
+
+.page__footer {
+  border-top: 3px solid $cs-green;
+  background: $cs-green-dark;
+  color: #b9cec5;
+
+  a {
+    color: #e3eee9;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .social-icons .fab,
+  .social-icons .fa,
+  .social-icons .fas {
+    color: #e3eee9;
+  }
+}
+
+.page__footer-follow li strong {
+  color: #e3eee9;
+}
+
+/* Talks list (one entry per talk, grouped by year)
+   ========================================================================== */
+
+.list__item:not(.publication-item) .archive__item > ul {
+  margin: 0 0 0.3em;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: 0.4em 0 0.4em 1em;
+    border-left: 2px solid $cs-border;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-left-color: $cs-green;
+    }
+  }
+
+  .archive__item-title {
+    margin: 0 0 0.15em;
+    color: #1f2b27;
+    font-size: 1.05em;
+
+    a {
+      color: $cs-link;  // titles that link to slides stay green
+      text-decoration: none;
+
+      &:hover {
+        color: $cs-green;
+      }
+    }
+  }
+}
