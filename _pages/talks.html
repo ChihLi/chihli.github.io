@@ -5,6 +5,44 @@ permalink: /talks/
 author_profile: true
 ---
 
+{% if site.talkmap_link == true %}
+{% assign virtual_talks = site.talks | where: "location", "Virtual" %}
+<div class="talkmap">
+  <iframe src="/talkmap/map.html" title="Map of talk locations" loading="lazy"></iframe>
+</div>
+<p class="talkmap-note">
+  {{ site.talks | size }} talks in total. Click a marker to see the talks given there{% if virtual_talks.size > 0 %}; {{ virtual_talks.size }} virtual talk{% if virtual_talks.size > 1 %}s are{% else %} is{% endif %} listed below but not on the map{% endif %}.
+</p>
+
+<style>
+.talkmap {
+  overflow: hidden;
+  border: 1px solid #DCE8E2;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(15, 46, 39, 0.06);
+}
+
+.talkmap iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+.talkmap-note {
+  margin: 0.6em 0 0;
+  color: #5d666b;
+  font-size: 0.85em;
+}
+
+@media (max-width: 600px) {
+  .talkmap iframe {
+    height: 320px;
+  }
+}
+</style>
+{% endif %}
+
 {% assign talks_by_year = site.talks | group_by_exp: "post", "post.date | date: '%Y'" %}
 
 {% for year in talks_by_year reversed %}
@@ -15,10 +53,3 @@ author_profile: true
     {% include archive-single-talk.html %}
   {% endfor %}
 {% endfor %}
-
-{% if site.talkmap_link == true %}
-
-<p>See the map of all the places I've given a talk!</p>
-<iframe src="/talkmap/map.html" title="Map of talk locations" height="600" width="100%" style="border:none; max-width:850px;" loading="lazy"></iframe>
-
-{% endif %}

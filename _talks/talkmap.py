@@ -1,47 +1,68 @@
-
-
-# # Leaflet cluster map of talk locations
+# Update the coordinates used by the talk map (talkmap/map.html).
 #
-# (c) 2016-2017 R. Stuart Geiger, released under the MIT license
+# Run this from the _talks/ directory after adding a talk in a NEW city:
 #
-# Run this from the _talks/ directory, which contains .md files of all your talks. 
-# This scrapes the location YAML field from each .md file, geolocates it with
-# geopy/Nominatim, and uses the getorg library to output data, HTML,
-# and Javascript for a standalone cluster map.
+#     cd _talks
+#     python talkmap.py
 #
-# Requires: glob, getorg, geopy
+# It reads the `location:` field of every talk, looks up any location that is
+# not yet in ../talkmap/org-locations.js (via OpenStreetMap's Nominatim service),
+# and rewrites that file. Locations already listed are kept as they are, and
+# "Virtual" talks are skipped. talkmap/map.html itself is never touched.
+#
+# Requires: geopy  (pip install geopy)
 
 import glob
-import getorg
-from geopy import Nominatim
+import json
+import os
+import re
+import time
 
-g = glob.glob("*.md")
+from geopy.geocoders import Nominatim
 
-
-geocoder = Nominatim()
-location_dict = {}
-location = ""
-permalink = ""
-title = ""
+LOCATIONS_JS = os.path.join("..", "talkmap", "org-locations.js")
+SKIP = {"", "virtual", "online"}
 
 
-for file in g:
-    with open(file, 'r') as f:
-        lines = f.read()
-        if lines.find('location: "') > 1:
-            loc_start = lines.find('location: "') + 11
-            lines_trim = lines[loc_start:]
-            loc_end = lines_trim.find('"')
-            location = lines_trim[:loc_end]
-                            
-           
-        location_dict[location] = geocoder.geocode(location)
-        print(location, "\n", location_dict[location])
+def read_existing(path):
+    """Return {location: (lat, lng)} from an existing org-locations.js."""
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding="utf-8").read()
+    data = json.loads(text[text.index("["): text.rindex("]") + 1])
+    return {name: (lat, lng) for name, lat, lng in data}
 
 
-m = getorg.orgmap.create_map_obj()
-getorg.orgmap.output_html_cluster_map(location_dict, folder_name="../talkmap", hashed_usernames=False)
+def talk_locations():
+    """Return the set of location strings used in the talk files."""
+    found = set()
+    for path in glob.glob("*.md"):
+        text = open(path, encoding="utf-8").read()
+        m = re.search(r'^location:\s*["\']?(.*?)["\']?\s*$', text, re.M)
+        if m and m.group(1).strip().lower() not in SKIP:
+            found.add(m.group(1).strip())
+    return found
 
 
+def main():
+    known = read_existing(LOCATIONS_JS)
+    wanted = talk_locations()
+    geocoder = Nominatim(user_agent="chihli.github.io talk map")
+
+    for loc in sorted(wanted - set(known)):
+        result = geocoder.geocode(loc)
+        time.sleep(1)  # Nominatim allows about one request per second
+        if result is None:
+            print("Could not find:", loc, "- edit org-locations.js by hand")
+            continue
+        known[loc] = (round(result.latitude, 7), round(result.longitude, 7))
+        print("Added:", loc, known[loc])
+
+    points = [[name, lat, lng] for name, (lat, lng) in sorted(known.items()) if name in wanted]
+    with open(LOCATIONS_JS, "w", encoding="utf-8") as f:
+        f.write("var addressPoints = " + json.dumps(points, indent=2, ensure_ascii=False) + ";\n")
+    print("Wrote", len(points), "locations to", LOCATIONS_JS)
 
 
+if __name__ == "__main__":
+    main()

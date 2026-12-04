@@ -46,6 +46,15 @@
 <script>
   Chart.defaults.font.family = '"Source Sans 3", -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
   Chart.defaults.color = '#4a5358';
+  // tell the publications page how tall this content is, so it can size the frame
+  function reportHeight() {
+    if (window.parent !== window) {
+      window.parent.postMessage({ pubSummaryHeight: document.documentElement.scrollHeight }, "*");
+    }
+  }
+  window.addEventListener("load", reportHeight);
+  window.addEventListener("resize", reportHeight);
+
   // redraw once the web font has loaded so labels use it
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {

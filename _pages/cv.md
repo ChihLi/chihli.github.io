@@ -126,42 +126,9 @@ cv_updated: "December 2026"
   line-height: 1.35;
 }
 
-.cv-viewer {
-  overflow: hidden;
-  border: 1px solid #DCE8E2;
-  border-radius: 10px;
-  background: #f6f7f7;
-  box-shadow: 0 6px 18px rgba(15, 46, 39, 0.06);
-}
-
-.cv-viewer iframe {
-  display: block;
-  width: 100%;
-  height: 85vh;
-  min-height: 640px;
-  border: 0;
-}
-
-.cv-mobile-note {
-  display: none;
-  color: #5d666b;
-  font-size: 0.9em;
-}
-
 @media (max-width: 1100px) {
   .cv-glance {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  /* phone browsers handle embedded PDFs poorly; the buttons open it instead */
-  .cv-viewer {
-    display: none;
-  }
-
-  .cv-mobile-note {
-    display: block;
   }
 }
 </style>
@@ -194,10 +161,4 @@ cv_updated: "December 2026"
     <span class="cv-stat__value">Georgia Tech</span>
     <span class="cv-stat__label">Ph.D., Industrial Engineering, 2018</span>
   </a>
-</div>
-
-<p class="cv-mobile-note">Use the buttons above to view or download the full CV.</p>
-
-<div class="cv-viewer">
-  <iframe src="{{ cv_file }}#view=FitH&amp;toolbar=0&amp;navpanes=0" title="Curriculum vitae of Chih-Li Sung (PDF)" loading="lazy"></iframe>
 </div>

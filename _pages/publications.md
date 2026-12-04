@@ -106,8 +106,20 @@ Publications
       }
     } catch (e) {}
   }
+  // The charts can finish loading before this script runs (common on phones),
+  // so size the frame now, on load, and whenever the chart page reports its height.
+  fit();
   frame.addEventListener("load", fit);
+  window.addEventListener("message", function(e) {
+    if (e.source === frame.contentWindow && e.data && e.data.pubSummaryHeight) {
+      frame.style.height = e.data.pubSummaryHeight + "px";
+    }
+  });
+  // only re-measure when the width changes (phones fire "resize" while scrolling)
+  let lastWidth = window.innerWidth;
   window.addEventListener("resize", function() {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
     frame.style.height = "360px";
     setTimeout(fit, 50);
   });
