@@ -94,7 +94,7 @@ Publications
 {% endfor %}
 
 <script>
-// Size the summary-chart iframe to its content (the charts stack on narrower screens).
+/* Size the summary-chart iframe to its content (the charts stack on narrower screens). */
 (function() {
   const frame = document.getElementById("pub-summary-frame");
   if (!frame) return;
@@ -106,8 +106,8 @@ Publications
       }
     } catch (e) {}
   }
-  // The charts can finish loading before this script runs (common on phones),
-  // so size the frame now, on load, and whenever the chart page reports its height.
+  /* The charts can finish loading before this script runs (common on phones), */
+  /* so size the frame now, on load, and whenever the chart page reports its height. */
   fit();
   frame.addEventListener("load", fit);
   window.addEventListener("message", function(e) {
@@ -115,7 +115,7 @@ Publications
       frame.style.height = e.data.pubSummaryHeight + "px";
     }
   });
-  // only re-measure when the width changes (phones fire "resize" while scrolling)
+  /* only re-measure when the width changes (phones fire "resize" while scrolling) */
   let lastWidth = window.innerWidth;
   window.addEventListener("resize", function() {
     if (window.innerWidth === lastWidth) return;
