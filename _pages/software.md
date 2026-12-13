@@ -72,7 +72,7 @@ The following packages implement methods developed in our research on Gaussian p
 
 <div class="software-card">
 <a href="https://cran.r-project.org/web/packages/LaMPDGP/index.html">LaMPDGP</a>
-<p>Deep Gaussian process models via maximum a posteriori (MAP) optimization.</p>
+<p>Latent MAP deep Gaussian processes: two-layer deep GP surrogates with the latent layer and kernel parameters estimated jointly by MAP optimization, using full-batch or mini-batch training.</p>
 <img src="https://cranlogs.r-pkg.org/badges/grand-total/LaMPDGP">
 </div>
 

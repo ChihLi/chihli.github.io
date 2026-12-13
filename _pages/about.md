@@ -25,6 +25,7 @@ Chih-Li Sung received a Ph.D. from the Stewart School of Industrial & Systems En
 
 News 
 ------
+* 📦 Our new R package, [LaMPDGP](https://cran.r-project.org/web/packages/LaMPDGP/index.html), is now available on CRAN! It implements latent MAP deep Gaussian processes from our preprint *[Efficient deep Gaussian process surrogates via mini-batch latent MAP estimation](https://arxiv.org/abs/2610.38038)*, with full-batch or mini-batch training for fast deep GP surrogate modeling. Great work by my Ph.D. student [Chun-Yi Chang](https://jennychang32.github.io).
 * 📦 Our new R package, [deepICMGP](https://cran.r-project.org/web/packages/deepICMGP/index.html), is now available on CRAN! The package provides an implementation of our deep intrinsic coregionalization multi-output Gaussian process model for surrogate modeling and active learning.
 * 🌐 Check out my Ph.D. student **Chun-Yi Chang**’s new webpage: [jennychang32.github.io](https://jennychang32.github.io).
 * 🎉 Our paper *Active Learning with Adaptive Non-Stationary Kernel for Continuous-Fidelity Surrogate Models* has been accepted for publication in [Technometrics](https://doi.org/10.1080/00401706.2026.2702433). Great work by my Ph.D. student [Romain Boutelet-Smith](https://directory.natsci.msu.edu/Directory/Profiles/Person/102496?org=2&group=188).
