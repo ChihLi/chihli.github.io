@@ -70,6 +70,11 @@ The following packages implement methods developed in our research on Gaussian p
 
 <div class="software-grid">
 
+<div class="software-card">
+<a href="https://cran.r-project.org/web/packages/LaMPDGP/index.html">LaMPDGP</a>
+<p>Deep Gaussian process models via maximum a posteriori (MAP) optimization.</p>
+<img src="https://cranlogs.r-pkg.org/badges/grand-total/LaMPDGP">
+</div>
 
 <div class="software-card">
 <a href="https://cran.r-project.org/web/packages/deepICMGP/index.html">deepICMGP</a>
@@ -244,4 +249,4 @@ Code repositories for reproducing results in our published work.
   <div class="repro-meta">2018 • Journal of the American Statistical Association</div>
 </div>
 
-</div>
+</div>Latent MAP Deep Gaussian Processes
